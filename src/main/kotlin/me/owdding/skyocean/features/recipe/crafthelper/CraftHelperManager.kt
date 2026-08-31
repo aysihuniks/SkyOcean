@@ -75,6 +75,7 @@ object CraftHelperManager {
     @Subscription(TickEvent::class)
     @TimePassed("5t")
     fun onTick() {
+        if (!CraftHelperConfig.enabled) return
         if (lastData != CraftHelperStorage.data) {
             this.lastData = CraftHelperStorage.data
             hasBeenNotified = false
@@ -92,6 +93,7 @@ object CraftHelperManager {
     }
 
     fun doneNotification(type: CraftHelperNotificationType) {
+        if (!CraftHelperConfig.enabled) return
         when (type) {
             CraftHelperNotificationType.DONE_MESSAGE -> {
                 text("You have all materials to craft ") {
@@ -125,6 +127,7 @@ object CraftHelperManager {
     @Subscription
     @OnlyOnSkyBlock
     fun onItemListKeybind(event: ScreenKeyReleasedEvent.Pre) {
+        if (!CraftHelperConfig.enabled || !CraftHelperConfig.quickSet) return
         if (!keybind.matches(event)) return
         highlight(McScreen.asMenu?.getHoveredSlot()?.item)
     }
@@ -132,6 +135,7 @@ object CraftHelperManager {
     @Subscription
     @OnlyOnSkyBlock
     fun onItemListKeybind(event: ItemListEvent.HoveredItemKeyPress) {
+        if (!CraftHelperConfig.enabled || !CraftHelperConfig.quickSet) return
         if (!keybind.key.matches(event.event)) return
         setItem(event.stack)
     }
@@ -139,9 +143,11 @@ object CraftHelperManager {
     @Subscription
     @OnlyOnSkyBlock
     fun onItemListWidget(event: ItemListEvent.RecipeButtonAdd) {
+        if (!CraftHelperConfig.enabled) return
         event.itemStack.getSkyBlockId() ?: return
         event.register(
             Button.builder(Text.of("\uD83E\uDE93")) {
+                if (!CraftHelperConfig.enabled) return@builder
                 val type = RecipeType.fromRepoLibType(event.recipe.type()) ?: run {
                     Text.of("Failed to set ItemList Recipe because type ${event.recipe.type()} is unknown.")
                     return@builder
@@ -159,6 +165,7 @@ object CraftHelperManager {
     }
 
     fun setItem(item: ItemStack?) {
+        if (!CraftHelperConfig.enabled) return
         val item = item?.takeUnless { it.isEmpty } ?: return
 
         if (item.getSkyBlockId() == null) {

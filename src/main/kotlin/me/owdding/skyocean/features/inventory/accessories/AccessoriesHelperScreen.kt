@@ -12,6 +12,7 @@ import me.owdding.lib.builder.RIGHT
 import me.owdding.lib.displays.*
 import me.owdding.lib.displays.Displays.background
 import me.owdding.lib.extensions.rightPad
+import me.owdding.skyocean.config.features.misc.crafthelper.CraftHelperConfig
 import me.owdding.skyocean.data.profile.CraftHelperStorage
 import me.owdding.skyocean.utils.SkyOceanScreen
 import me.owdding.skyocean.utils.asWidgetTable
@@ -252,6 +253,7 @@ object AccessoriesHelperScreen : SkyOceanScreen() {
             val rightAction: (Button) -> Unit
 
             fun setCraftHelper(item: ItemStack) {
+                if (!CraftHelperConfig.enabled) return
                 CraftHelperStorage.setSelected(item.getSkyBlockId())
                 Text.of("Set current recipe to ") {
                     append(item.hoverName)
